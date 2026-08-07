@@ -1,0 +1,15 @@
+# Pi credentials and machine/runtime state
+/pi/.pi/agent/auth.json
+/pi/.pi/agent/trust.json
+/pi/.pi/agent/models-store.json
+/pi/.pi/agent/sessions/
+/pi/.pi/agent/npm/
+/pi/.pi/agent/git/
+/pi/.pi/agent/bin/
+/pi/.pi/agent/*.log
+/pi/.pi/agent/**/node_modules/
+
+# Local/editor/OS files
+.DS_Store
+*.swp
+*.swo
