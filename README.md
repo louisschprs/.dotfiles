@@ -55,6 +55,33 @@ git push
 Run `/reload` inside Pi after changing extensions, skills, prompts, themes,
 keybindings, or context files.
 
+## Role-separated Orca tools
+
+`pi/.pi/agent/extensions/orca/index.ts` exposes a structured Orca tool, not a
+shell passthrough. It fails closed unless the Pi process has both the Orca
+runtime environment and an explicit `PI_ORCA_ROLE` value:
+
+- `PI_ORCA_ROLE=reviewer` registers only `orca_review` (`send`, `ask`, and a
+  single `worker_done` report).
+- `PI_ORCA_ROLE=orchestrator` registers only `orca_orchestrate` (status, Run/task/worker
+  lifecycle, messages, bounded waits, dispatch inspection, and decision gates).
+- Any missing or unknown role registers neither tool.
+- At session start both roles remove `bash`; reviewer also removes `edit`,
+  `write`, and `orca_orchestrate`, while orchestrator removes `orca_review`.
+
+Set the role in the agent's launch environment, then use a tool allowlist that
+does not include `bash`:
+
+```bash
+PI_ORCA_ROLE=reviewer pi --tools read,grep,find,ls,orca_review
+PI_ORCA_ROLE=orchestrator pi --tools read,grep,find,ls,orca_orchestrate
+```
+
+The extension invokes the resolved Orca executable with an argument array and
+never accepts `command`, terminal, browser, or raw worktree execution input.
+The package checkout remains under ignored Pi runtime state; only this
+extension and its configuration are tracked here.
+
 ## Tracked and ignored state
 
 Tracked files are configuration and hand-written resources. The repository
