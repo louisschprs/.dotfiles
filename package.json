@@ -1,0 +1,13 @@
+{
+  "name": "louisschprs-dotfiles",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Personal dotfiles and Pi coding-agent resources",
+  "keywords": ["pi-package"],
+  "pi": {
+    "extensions": ["./pi/.pi/agent/extensions"],
+    "skills": ["./pi/.pi/agent/skills"],
+    "prompts": ["./pi/.pi/agent/prompts"],
+    "themes": ["./pi/.pi/agent/themes"]
+  }
+}
